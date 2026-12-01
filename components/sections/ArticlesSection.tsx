@@ -22,6 +22,7 @@ export async function ArticlesSection() {
         <Reveal className={sc.head}>
           <div className={css.headRow}>
             <div>
+              <p className={sc.eyebrow}>Resources / News</p>
               <h2 className={sc.h2}>Articles &amp; News</h2>
             </div>
             <Link href="/guides" className={css.all}>Explore All Guides</Link>
@@ -32,16 +33,16 @@ export async function ArticlesSection() {
             {lead ? (
               <a href={lead.url} target="_blank" rel="noopener noreferrer" className={css.feature}>
                 {lead.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={lead.image} alt="" className={css.featImg} loading="eager" referrerPolicy="no-referrer" />}
-                <span className={css.kicker}>Top college story today from {lead.source}</span>
+                <span className={css.kicker}>Top College Story Today · {lead.source}</span>
                 <span className={css.featTitle}>{lead.title}<span className={css.sr}> (opens in a new tab)</span></span>
-                <span className={css.read}>Read at {lead.source}</span>
+                <span className={css.read}>Read at {lead.source} →</span>
               </a>
             ) : (
               <Link href={`/guides/${guides[0].slug}`} className={css.feature}>
                 <span className={css.kicker}>Featured Guide</span>
                 <span className={css.featTitle}>{titleCase(guides[0].title)}</span>
                 <span className={css.featDesc}>{guides[0].description}</span>
-                <span className={css.read}>Read the guide</span>
+                <span className={css.read}>Read the Guide →</span>
               </Link>
             )}
           </Reveal>
@@ -56,7 +57,7 @@ export async function ArticlesSection() {
                           {n.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={n.image} alt="" className={css.thumbImg} loading="lazy" referrerPolicy="no-referrer" />}
                         </span>
                         <span>
-                          <time className={css.date} dateTime={n.date}>{n.source}, {fmt(n.date)}</time>
+                          <time className={css.date} dateTime={n.date}>{n.source} · {fmt(n.date)}</time>
                           <span className={css.rowTitle}>{n.title}<span className={css.sr}> (opens in a new tab)</span></span>
                         </span>
                       </a>

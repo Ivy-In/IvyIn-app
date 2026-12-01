@@ -14,6 +14,7 @@ export default function Apply() {
       <section className="mk-hero rl-title">
         <TitleFrame label="Careers" />
         <div className="mk-wrap">
+          <div className="mk-eyebrow">Careers</div>
           <h1>Apply to be an IvyIn consultant</h1>
           <p className="mk-lede">Tell us about yourself. It takes about ten minutes, and every question is required.</p>
         </div>

@@ -12,11 +12,12 @@
 .btn.btn {
   display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 999px;
   font: 700 18px/1 var(--font-sans); color: var(--porcelain); background: var(--ultra); text-decoration: none; white-space: nowrap;
-  box-shadow: none;
+  box-shadow: 0 14px 34px -12px rgba(36, 76, 255, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform .2s, filter .2s;
 }
-@media (hover: hover) { .btn.btn:hover { filter: brightness(1.12); } }
+.btn.btn::after { content: "\203A"; font-size: 1.3em; line-height: 1; transition: transform .2s; }
+@media (hover: hover) { .btn.btn:hover { filter: brightness(1.12); } .btn.btn:hover::after { transform: translateX(4px); } }
 .btn.btn:active { transform: scale(.97); }
 .btn.btn:focus-visible { outline: 2px solid var(--porcelain); outline-offset: 3px; }
 @media (max-width: 640px) { .btn.btn { width: 100%; justify-content: center; } }
-@media (prefers-reduced-motion: reduce) { .btn.btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn.btn, .btn.btn::after { transition: none; } }

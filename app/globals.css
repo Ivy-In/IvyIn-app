@@ -33,7 +33,7 @@
   --danger: var(--porcelain);
   --flag: rgba(36, 76, 255, 0.16);
 
-  --font-serif: var(--font-sans);
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Space Grotesk", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
@@ -204,7 +204,7 @@ td, th { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--lin
    Public marketing site (scoped under .mk)
    ===================================================================== */
 .mk {
-  --font-serif: var(--font-sans);
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Space Grotesk", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   font-family: var(--font-sans); color: var(--ink); background: transparent; line-height: 1.6;
 }

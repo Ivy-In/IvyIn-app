@@ -31,7 +31,7 @@ export function MentorCarousel() {
             {logoFor(m.school) && /* eslint-disable-next-line @next/next/no-img-element */ <img className={css.schoolLogo} src={logoFor(m.school)!.src} alt={m.school} loading="lazy" />}
             <span className={css.avBig} style={{ background: AVATAR_GRADIENTS[i % AVATAR_GRADIENTS.length] }}>{personInitials(m.name)}</span>
             <h3>{m.name}</h3>
-            <p className={css.meta}>{m.display ?? m.school} &rsquo;{String(m.year).slice(2)}, {m.major}</p>
+            <p className={css.meta}>{m.display ?? m.school} &rsquo;{String(m.year).slice(2)} &middot; {m.major}</p>
             <span className={css.tag}>{m.senior ? "Senior consultant" : "Consultant"}</span>
           </article>
         ))}

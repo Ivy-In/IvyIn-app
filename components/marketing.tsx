@@ -8,6 +8,7 @@ import type { PageContent } from "@/lib/content";
 import { getContext } from "@/lib/auth";
 import { HeroMap } from "@/components/home/HeroMap";
 import { Words } from "@/components/home/Words";
+import { GooBlob } from "@/components/reel/GooBlob";
 import { TitleFrame } from "@/components/reel/TitleFrame";
 
 const NAV = [
@@ -64,6 +65,8 @@ export async function Footer() {
   const socials = [["Instagram", sig.instagram, ICONS.instagram], ["LinkedIn", sig.linkedin, ICONS.linkedin], ["WhatsApp", sig.whatsapp, ICONS.whatsapp]] as const;
   return (
     <footer className="mk-footer rl-foot">
+      <GooBlob />
+      <span className="rl-x tl" aria-hidden="true" /><span className="rl-x tr" aria-hidden="true" />
       <div className="mk-wrap" style={{ display: "grid", gap: "32px 48px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", alignItems: "start" }}>
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -86,7 +89,7 @@ export async function Footer() {
         <nav aria-label="Get involved">
           <h2 style={{ fontSize: "1rem", marginBottom: 10, color: "var(--porcelain)" }}>Get Involved</h2>
           <div style={{ display: "grid", gap: 6 }}>
-            <Link href="/start">Tell Us About Yourself</Link>
+            <Link href="/start">Student Form</Link>
             <Link href="/apply">Become a Consultant</Link>
             <Link href="/guides">Admissions Guides</Link>
             <Link href="/signup">Sign Up</Link>
@@ -95,7 +98,7 @@ export async function Footer() {
         </nav>
       </div>
       <div className="mk-wrap" style={{ marginTop: 32, paddingTop: 20, borderTop: "1px solid rgba(232, 235, 237, 0.18)" }}>
-        <span className="rl-label">© {new Date().getFullYear()} IvyIn. College consulting from students who just got in</span>
+        <span className="rl-label">© {new Date().getFullYear()} IvyIn &middot; College consulting from students who just got in</span>
       </div>
     </footer>
   );
@@ -153,6 +156,7 @@ export function PageBody({
         {pills && <HeroMap />}
         <div className="mk-wrap">
           {pills && <p className="rl-wordmark" aria-hidden="true">ivyin<b /></p>}
+          {content.eyebrow && <div className="mk-eyebrow">{content.eyebrow}</div>}
           <h1 data-hero-h1={pills ? "" : undefined}>{pills ? <Words text={titleCase(content.headline)} /> : titleCase(content.headline)}</h1>
           {content.lede && <p className="mk-lede">{content.lede}</p>}
           {pills && (

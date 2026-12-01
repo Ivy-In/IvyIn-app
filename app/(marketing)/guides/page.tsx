@@ -16,6 +16,7 @@ export default function Guides() {
       <section className="mk-hero rl-title">
         <TitleFrame label="Guides" />
         <div className="mk-wrap">
+          <div className="mk-eyebrow">Guides</div>
           <h1>College admissions, explained</h1>
           <p className="mk-lede">Plain-language guides for students and families.</p>
         </div>

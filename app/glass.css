@@ -17,6 +17,22 @@ html, html:has(.mk) {
 }
 body, body:has(.mk) { background: transparent !important; }
 
+/* Two slow pools of ultramarine and porcelain light. Glass needs something behind it to bend. */
+.lg-ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.lg-ambient i {
+  position: absolute; width: 64vmax; height: 64vmax; border-radius: 50%; filter: blur(60px); opacity: .34;
+  background: radial-gradient(closest-side, rgba(36, 76, 255, 0.95), rgba(36, 76, 255, 0));
+}
+.lg-ambient i:nth-child(1) { left: -24vmax; top: -18vmax; }
+.lg-ambient i:nth-child(2) { right: -28vmax; top: 38vh; opacity: .2; background: radial-gradient(closest-side, rgba(232, 235, 237, 0.8), rgba(232, 235, 237, 0)); }
+.lg-ambient i:nth-child(3) { left: 14vw; bottom: -34vmax; opacity: .26; }
+@media (prefers-reduced-motion: no-preference) {
+  .lg-ambient i { animation: lg-drift 32s ease-in-out infinite alternate; }
+  .lg-ambient i:nth-child(2) { animation-duration: 40s; animation-delay: -14s; }
+  .lg-ambient i:nth-child(3) { animation-duration: 36s; animation-delay: -22s; }
+}
+@keyframes lg-drift { to { transform: translate3d(9vmax, 7vmax, 0) scale(1.12); } }
+
 /* ---- The glass itself ---------------------------------------------------- */
 [data-lg][data-lg] {
   --lg-x: 24%; --lg-y: -6%;
@@ -91,6 +107,7 @@ body, body:has(.mk) { background: transparent !important; }
 @media (prefers-reduced-transparency: reduce) {
   [data-lg][data-lg] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(40, 43, 50, 0.96) !important; }
   [data-lg="light"][data-lg] { background: rgba(236, 239, 242, 0.97) !important; }
+  .lg-ambient { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-lg][data-lg] { transition: none; }

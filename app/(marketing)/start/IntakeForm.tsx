@@ -31,10 +31,11 @@ function Long({ name, initial, children }: { name: IntakeLongKey; initial: strin
   );
 }
 
-function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
+function Section({ n, title, note, children }: { n: string; title: string; note?: string; children: React.ReactNode }) {
   return (
     <fieldset className={css.section}>
       <legend className={css.legend}>
+        <span className={css.num}>{n}</span>
         <span className={css.title}>{title}</span>
       </legend>
       {note && <p className={css.note}>{note}</p>}
@@ -50,7 +51,7 @@ export function IntakeForm() {
     <form action={action} className={`mk-form ${css.form}`}>
       {state.error && <p className="mk-err" role="alert">{state.error}</p>}
 
-      <Section title="About you">
+      <Section n="01" title="About the student">
         <div className="mk-two">
           <div>
             <label htmlFor="first_name">First Name</label>
@@ -73,7 +74,7 @@ export function IntakeForm() {
         </div>
       </Section>
 
-      <Section title="School and place">
+      <Section n="02" title="School and place">
         <div className="mk-two">
           <div>
             <label htmlFor="high_school">High School Name</label>
@@ -93,7 +94,7 @@ export function IntakeForm() {
         <input id="hometown" name="hometown" required maxLength={120} placeholder="Vancouver, Canada or Los Angeles, California" defaultValue={v.hometown} />
       </Section>
 
-      <Section title="Interests and activities">
+      <Section n="03" title="Interests and activities">
         <label htmlFor="interests">Field(s) of Interest</label>
         <p className="mk-hint" id="interests-hint">If you can’t think of any, what are your top 3 hobbies?</p>
         <input id="interests" name="interests" required maxLength={400} aria-describedby="interests-hint" defaultValue={v.interests} />
@@ -113,7 +114,7 @@ export function IntakeForm() {
         <textarea id="extracurriculars" name="extracurriculars" required rows={5} maxLength={1500} defaultValue={v.extracurriculars} />
       </Section>
 
-      <Section title="In your own words">
+      <Section n="04" title="In your own words">
         <Long name="why_top_25" initial={v.why_top_25 ?? ""} />
         <Long name="moments" initial={v.moments ?? ""}>
           <ul className={css.chips} aria-label="Choose any two of these qualities">
@@ -129,7 +130,7 @@ export function IntakeForm() {
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <div className={css.submit}>
-        <button className="mk-btn mk-btn-primary" type="submit" disabled={pending}>{pending ? "Sending…" : "Send it to IvyIn"}</button>
+        <button className="mk-btn mk-btn-primary" type="submit" disabled={pending}>{pending ? "Sending…" : "Send the student form"}</button>
         <p className={css.fine}>Everything except GPA and test scores is required.</p>
       </div>
     </form>

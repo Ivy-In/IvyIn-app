@@ -138,25 +138,3 @@
 .guide.guide { border-radius: 20px; border-width: 1px; border-color: rgba(232, 235, 237, 0.16); }
 .apply.apply { border-radius: 24px; }
 .offer.offer { border-radius: 18px; }
-
-/* ==== Premium pass: no boxes, no numbers, no glows ==== */
-.band.band { background: none; }
-.grain::before { display: none; }
-.eyebrow.eyebrow { display: none; }
-.cards.cards { display: grid; grid-template-columns: 1fr; gap: 52px; counter-reset: none; align-items: start; }
-.cards.cards > div { display: block; }
-.cards.cards[data-n3] > div:last-child, .cards.cards[data-n2] > div:last-child { grid-column: 1 / -1; }
-.cards .card.card {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 6px 56px; align-items: baseline;
-  padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
-  -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; overflow: visible;
-}
-.cards .card.card[data-active] { border: 0 !important; box-shadow: none !important; }
-.card .cardTitle.cardTitle { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-.card .cardTitle.cardTitle::before { display: none; content: none; }
-.card.card p { font-size: 1.15rem; max-width: 52ch; }
-.card.card::before, .card.card::after { display: none; }
-@media (max-width: 800px) { .cards .card.card { grid-template-columns: 1fr; gap: 10px; } }
-.pricing.pricing { border: 0; border-radius: 0; background: none; padding: 0; }
-.guide.guide, .apply.apply { border: 0; border-radius: 0; padding: 0; background: none; }
-.offer span { text-transform: none; letter-spacing: 0; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ParticleFlow } from "@/components/reel/ParticleFlow";
 import { SectionHead } from "./SectionHead";
 import css from "./sections.module.css";
 import { createClient } from "@/lib/supabase/server";
@@ -107,15 +108,16 @@ export async function EventsSection({ monthParam: monthQuery }: { monthParam?: s
   return (
     <>
       <section id="events" className={`${css.band} ${css.deep}`}>
+        <ParticleFlow />
         <div className={css.wrap}>
           <SectionHead eyebrow="Events" title="Guest Speakers, Panels, and Info Sessions" lede="Upcoming events from IvyIn. Times are Eastern (ET)." />
           <details open={!!monthQuery}>
             <summary className="mk-cal-sum">View the full calendar</summary>
           <div className="mk-card" style={{ padding: 20 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-              <a className="mk-btn mk-btn-ghost" href={`/?month=${monthParam(prev.year, prev.month)}#events`}>Previous month</a>
+              <a className="mk-btn mk-btn-ghost" href={`/?month=${monthParam(prev.year, prev.month)}#events`}>← Previous</a>
               <h3 style={{ margin: 0, fontSize: "1.6rem" }}>{monthTitle(year, month)}</h3>
-              <a className="mk-btn mk-btn-ghost" href={`/?month=${monthParam(next.year, next.month)}#events`}>Next month</a>
+              <a className="mk-btn mk-btn-ghost" href={`/?month=${monthParam(next.year, next.month)}#events`}>Next →</a>
             </div>
 
             <div className="mk-cal" role="grid" aria-label={`${monthTitle(year, month)} calendar`}>
@@ -187,7 +189,7 @@ export async function EventsSection({ monthParam: monthQuery }: { monthParam?: s
                     </h3>
                     <p className="mk-muted" style={{ margin: 0 }}>
                       {formatWhen(occ.startsAt, occ.endsAt)}
-                      {occ.meeting.location ? `, ${occ.meeting.location}` : ""}
+                      {occ.meeting.location ? ` · ${occ.meeting.location}` : ""}
                     </p>
                     {occ.meeting.notes && <p style={{ whiteSpace: "pre-wrap", marginTop: 8 }}>{occ.meeting.notes}</p>}
                   </div>
@@ -209,7 +211,7 @@ export async function EventsSection({ monthParam: monthQuery }: { monthParam?: s
                   </h3>
                   <p className="mk-muted" style={{ margin: 0 }}>
                     {formatWhen(e.starts_at, e.ends_at)}
-                    {e.location ? `, ${e.location}` : ""}
+                    {e.location ? ` · ${e.location}` : ""}
                   </p>
                   {(() => {
                     const info = infoById.get(e.id);
