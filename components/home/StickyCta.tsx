@@ -1,47 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import css from "./dock.module.css";
 
-// A pill that follows the visitor down the home page and answers the first question they have: what
-// is the December Sprint? It scrolls to the sprint details, not to the form. It is clickable from the
-// moment it appears, and it steps aside while the sprint card or the form is already on screen.
+// The one call to action on the home page: a glass pill pinned to the bottom center with the price on
+// the left and a solid button on the right. It is clickable the moment the page loads, and it steps
+// aside while the December Sprint card or the contact form is on screen, since they say the same thing.
+const PRICE = "$399";
+
 export function StickyCta() {
-  const [ready, setReady] = useState(false);
-  const [covered, setCovered] = useState(false);
+  const [show, setShow] = useState(true);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setReady(true), 500);
+    const targets = ["sprint", "contact"].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    if (targets.length === 0) return;
     const seen = new Set<Element>();
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) seen.add(e.target);
-          else seen.delete(e.target);
-        }
-        setCovered(seen.size > 0);
+        for (const e of entries) (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+        setShow(seen.size === 0);
       },
       { threshold: 0.2 },
     );
-    for (const id of ["sprint", "contact"]) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    }
-    return () => {
-      window.clearTimeout(t);
-      io.disconnect();
-    };
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
   }, []);
 
-  const visible = ready && !covered;
   return (
-    <a
-      className="mk-btn mk-btn-primary fx-sticky"
-      href="#sprint"
-      data-show={visible ? "true" : "false"}
-      aria-hidden={!visible}
-      tabIndex={visible ? 0 : -1}
-    >
-      What’s the December Sprint?
-    </a>
+    <div className={css.dock} data-lg="dark" data-show={show} aria-hidden={!show} inert={!show}>
+      <p className={css.price}>
+        <b>{PRICE}</b>
+        <span>December Sprint, four weeks</span>
+      </p>
+      <a className={css.btn} href="#sprint" tabIndex={show ? 0 : -1}>What&rsquo;s the December Sprint?</a>
+    </div>
   );
 }

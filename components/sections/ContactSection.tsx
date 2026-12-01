@@ -1,4 +1,3 @@
-import { Orb } from "@/components/reel/Orb";
 import { Reveal } from "@/components/home/Reveal";
 import { LeadForm } from "@/components/lead/LeadForm";
 import { SectionHead } from "./SectionHead";
@@ -10,13 +9,12 @@ import css from "./sections.module.css";
 export function ContactSection(_props: { sent?: string; error?: string }) {
   return (
     <section id="contact" className={`${css.band} ${css.final} ${css.grain}`}>
-      <Orb />
       <div className={css.wrap}>
         <div className={css.contactTop}>
           <SectionHead eyebrow="Contact" title="Get Started" />
           <a className={css.offer} href="/#sprint">
             <b>December Sprint</b>
-            <span>$399 &middot; Dec 1 to Jan 1</span>
+            <span>$399, December 1 to January 1</span>
           </a>
         </div>
         <Reveal from="up">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Reveal } from "@/components/home/Reveal";
-import { CubeWave } from "@/components/reel/CubeWave";
 import css from "./sprint.module.css";
 
 // A limited-time offer, styled like the reel's "Render queue" settings panel floating over the
@@ -15,14 +14,10 @@ const POINTS: { head: string; body: string }[] = [
 export function SprintDeal() {
   return (
     <div id="sprint" className={css.stage}>
-      <CubeWave />
-      <span className="rl-x tl" aria-hidden="true" /><span className="rl-x tr" aria-hidden="true" />
-      <span className="rl-x bl" aria-hidden="true" /><span className="rl-x br" aria-hidden="true" />
       <Reveal from="tilt">
-        <div className={css.modal}>
+        <div className={css.modal} data-lg="light">
           <div className={css.top}>
-            <span className={css.tag}>Special deal</span>
-            <span className={css.when}>Dec 1 &rarr; Jan 1 &middot; 4 weeks</span>
+            <span className={css.when}>December 1 to January 1, four weeks</span>
           </div>
           <h3 className={css.name}>December Sprint</h3>
           <ul className={css.rows}>

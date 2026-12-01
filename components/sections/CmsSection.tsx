@@ -53,7 +53,6 @@ export function CmsView({
     <section id={id} className={`${css.band} ${css[tone]} ${css.grain}`} aria-labelledby={`${id}-h`}>
       <div className={css.wrap}>
         <Reveal className={css.head}>
-          {!noEyebrow && <p className={css.eyebrow}>{c.eyebrow ?? eyebrow}</p>}
           <h2 className={css.h2} id={`${id}-h`}><Words text={titleCase(headline ?? c.headline)} accent /></h2>
         </Reveal>
 

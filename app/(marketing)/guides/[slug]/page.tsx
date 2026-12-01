@@ -36,7 +36,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           publisher: { "@type": "Organization", name: "IvyIn" },
         }}
       />
-      <p className={css.meta}><Link href="/guides">All guides</Link> · Updated {date}</p>
+      <p className={css.meta}><Link href="/guides">All guides</Link>, updated {date}</p>
       <h1>{g.title}</h1>
       <p style={{ fontSize: "1.2rem" }}>{g.lede}</p>
       {g.sections.map((s) => (

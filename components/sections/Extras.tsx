@@ -11,7 +11,6 @@ export async function Testimonials() {
     <section className={`${sec.band} ${sec.flat} ${sec.grain}`} aria-labelledby="stories-h">
       <div className={sec.wrap}>
         <Reveal className={sec.head}>
-          <p className={sec.eyebrow}>Stories</p>
           <h2 className={sec.h2} id="stories-h">In Their Words</h2>
         </Reveal>
         <div className={css.rail} tabIndex={0} aria-label="Stories">

@@ -1,0 +1,65 @@
+/* The premium hero. Display type fills the width, the leaf overlaps it, 60% of the screen stays empty. */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(calc(100svh - 120px), 58rem); display: grid; place-items: center;
+  padding: 72px 20px 96px;
+  background-color: var(--carbon);
+  /* One directional key light from the top left. It has a source, so there is nothing floating. */
+  background-image: radial-gradient(70% 62% at 30% 8%, rgba(232, 235, 237, 0.13), rgba(232, 235, 237, 0) 68%);
+}
+
+/* Facts pinned to the edges. Small, even, and real. */
+.corner {
+  position: absolute; z-index: 3; margin: 0; max-width: 26ch;
+  font: 500 13px/1.35 var(--font-sans); color: rgba(232, 235, 237, 0.74);
+}
+.tl { top: 24px; left: 28px; }
+.tc { top: 24px; left: 50%; translate: -50% 0; text-align: center; }
+.tr { top: 24px; right: 28px; text-align: right; }
+.bl { bottom: 28px; left: 28px; }
+.br { bottom: 28px; right: 28px; text-align: right; }
+
+/* The title and the cutout share one grid cell, so the leaf sits on top of the letters. */
+.stage { display: grid; place-items: center; width: 100%; }
+.stage > * { grid-area: 1 / 1; }
+
+.hero .title.title {
+  position: relative; z-index: 1; margin: 0; width: 100%; text-align: center;
+  font-family: var(--display); font-weight: 400; text-transform: uppercase; max-width: none;
+  font-size: 30.5vw; line-height: .85; letter-spacing: -.045em;
+  color: var(--porcelain);
+  /* Silver, not flat white: lighter at the top where the light lands. */
+  background: linear-gradient(180deg, #ffffff 0%, #d9dee4 55%, #9aa2ad 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.cutout { position: relative; z-index: 2; width: min(29vw, 21rem); aspect-ratio: 4 / 5; pointer-events: none; }
+.float { position: absolute; inset: 0; }
+.leaf { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45)); }
+
+/* The grounded shadow: a flat, blurred ellipse under the leaf. It tightens a little as the leaf rises. */
+.shadow {
+  position: absolute; left: 50%; bottom: -5%; width: 70%; height: 9%; translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+  filter: blur(6px); z-index: -1;
+}
+
+.sweep { mix-blend-mode: overlay; transform-box: fill-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 5.6s ease-in-out infinite; }
+  .shadow { animation: shadow 5.6s ease-in-out infinite; }
+  .sweep { animation: sweep 7s ease-in-out infinite; }
+}
+@keyframes float { 0%, 100% { transform: translateY(8px); } 50% { transform: translateY(-8px); } }
+@keyframes shadow { 0%, 100% { scale: 1 1; opacity: 1; } 50% { scale: .86 1; opacity: .72; } }
+@keyframes sweep { 0% { transform: translateX(0) skewX(-18deg); } 55%, 100% { transform: translateX(560px) skewX(-18deg); } }
+
+@media (max-width: 720px) {
+  .hero { min-height: 34rem; padding: 112px 12px 120px; }
+  .corner { font-size: 12px; max-width: 17ch; }
+  .tl { top: 18px; left: 16px; } .tr { top: 18px; right: 16px; }
+  .tc { display: none; }
+  .bl { bottom: 18px; left: 16px; } .br { bottom: 18px; right: 16px; }
+  .cutout { width: min(52vw, 14rem); }
+}

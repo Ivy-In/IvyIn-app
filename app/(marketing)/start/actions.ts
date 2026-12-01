@@ -100,8 +100,8 @@ export async function submitIntake(_prev: IntakeState, formData: FormData): Prom
   // Confirm receipt to the family. A mail failure never blocks the thank-you page.
   await sendEmail({
     to: values.email,
-    subject: "We received your IvyIn student form",
-    text: `Hi ${values.first_name},\n\nThank you for filling out the IvyIn student form. We received it and will be in touch soon.`,
+    subject: "We received your IvyIn form",
+    text: `Hi ${values.first_name},\n\nThank you for telling us about yourself. We received it and will be in touch soon.`,
     signoff: "The IvyIn Team",
   });
 

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   PREMIUM PASS
+   Loaded last. It takes the "made by AI" habits off the public pages and keeps the brand: carbon
+   ground, porcelain type, one ultramarine. Boxes are replaced by spacing and alignment, glows by
+   one real light (in the hero), and scroll animation by nothing. Glass is kept only on the dock,
+   the lead form, the sprint card and the student form (everything marked data-lg).
+   ========================================================================== */
+
+/* A plain carbon ground: no dot grid, no drifting blobs, no grain. */
+html, html:has(.mk) { background-image: none !important; background-color: var(--carbon) !important; }
+body::before { display: none !important; }
+.mk [class*="__grain"]::before { display: none !important; }
+.mk [class*="__glow"],
+.mk [class*="__deep"],
+.mk [class*="__flat"],
+.mk [class*="__final"] { background: none !important; }
+
+/* No small caps labels above headings, no badge pills. */
+.mk-eyebrow,
+.mk [class*="__eyebrow"] { display: none !important; }
+.mk .rl-label,
+.mk [class*="__kicker"],
+.mk [class*="__tag"] {
+  font: 600 14px/1.35 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+.mk-banner p { font: 600 15px/1.4 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* Buttons say what they do. No chevrons. */
+.mk-btn-primary::after, .rl-chev::after, .btn::after { content: none !important; display: none !important; }
+
+/* Boxes off: group with space. The student form and anything marked data-lg keep their glass. */
+.mk .mk-card:not([data-lg]),
+.mk .card:not([data-lg]),
+.mk .mk-faq details,
+.mk [class*="__item"]:not([data-lg]),
+.mk [class*="__ask"]:not([data-lg]),
+.mk [class*="__quote"]:not([data-lg]),
+.mk [class*="__mcard"]:not([data-lg]),
+.mk [class*="__guide"]:not([data-lg]),
+.mk [class*="__apply"]:not([data-lg]),
+.mk [class*="__uniCard"]:not([data-lg]) {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.mk .mk-card:not([data-lg]) > h2:first-child, .mk .mk-card:not([data-lg]) > h3:first-child { font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; }
+.mk .mk-grid .mk-card:hover,
+.mk [class*="__mcard"]:hover,
+.mk [class*="__guide"]:hover { transform: none !important; }
+
+/* Quotes are set with type, not a coloured edge or a box. */
+.mk [class*="__quote"] blockquote { margin: 0; padding: 0; border: 0; font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.35; font-weight: 500; }
+.mk [class*="__quote"] figcaption { margin-top: 14px; }
+
+/* Calm interaction: no lift, no sliding underline bars. */
+.mk [class*="__card"]::before,
+.mk [class*="__card"]::after { display: none !important; }
+.mk-pill:hover, .mk-btn:hover, .mk-brand:hover { transform: none !important; }
+
+/* The sprint card keeps its glass but loses the decorative corner marks and the spinning cubes. */
+.rl-x { display: none !important; }
+
+/* Footer: plain. */
+.rl-goo { display: none !important; }
+
+/* Anything that still animates on load or on scroll (outside the hero and the lead form) is switched off. */
+.page-enter > *,
+.mk-faq details p,
+[data-state],
+.mk [class*="__reveal"] { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+.fx-w > span { animation: none !important; transform: none !important; transition: none !important; }
+.fx-progress { display: none !important; }
+
+/* Footer column headings read as headings, not as small caps labels. */
+.mk-footer h2 { font: 700 1.05rem/1.2 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; }

@@ -15,7 +15,7 @@
 
 .top { display: grid; gap: 14px; justify-items: center; }
 .label.label {
-  margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  margin: 0; font: 500 14px/1 var(--font-sans); letter-spacing: 0; text-transform: none;
   color: rgba(232, 235, 237, 0.62);
 }
 .dots { display: flex; gap: 8px; }
