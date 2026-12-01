@@ -5,7 +5,7 @@ import css from "./sprint.module.css";
 
 // A limited-time offer, styled like the reel's "Render queue" settings panel floating over the
 // cube wave. The terms are written here, so change them in this file.
-const PRICE = "$499";
+const PRICE = "$399";
 const POINTS: { head: string; body: string }[] = [
   { head: "Edits every 3 days", body: "Essay and supplemental feedback, again and again." },
   { head: "A call every week", body: "Guaranteed. Pick a founder or a consultant, subject to their availability." },
@@ -14,7 +14,7 @@ const POINTS: { head: string; body: string }[] = [
 
 export function SprintDeal() {
   return (
-    <div className={css.stage}>
+    <div id="sprint" className={css.stage}>
       <CubeWave />
       <span className="rl-x tl" aria-hidden="true" /><span className="rl-x tr" aria-hidden="true" />
       <span className="rl-x bl" aria-hidden="true" /><span className="rl-x br" aria-hidden="true" />

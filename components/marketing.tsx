@@ -89,6 +89,7 @@ export async function Footer() {
         <nav aria-label="Get involved">
           <h2 style={{ fontSize: "1rem", marginBottom: 10, color: "var(--porcelain)" }}>Get Involved</h2>
           <div style={{ display: "grid", gap: 6 }}>
+            <Link href="/start">Student Form</Link>
             <Link href="/apply">Become a Consultant</Link>
             <Link href="/guides">Admissions Guides</Link>
             <Link href="/signup">Sign Up</Link>

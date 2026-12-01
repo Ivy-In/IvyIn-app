@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageBody } from "@/components/marketing";
 import { LogoWall } from "@/components/home/LogoWall";
+import { StudentBand } from "@/components/home/StudentBand";
 import { StickyCta } from "@/components/home/StickyCta";
 import { MentorCarousel } from "@/components/home/MentorCarousel";
 import { Testimonials } from "@/components/sections/Extras";
@@ -64,6 +65,7 @@ export default async function Home({
           }}
         />
       </div>
+      <StudentBand />
       <LogoWall />
 
       <CmsSection id="how-it-works" slug="how-it-works" eyebrow="How it works" tone="flat" />

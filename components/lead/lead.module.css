@@ -1,0 +1,103 @@
+/* The one-question lead form. Colors come from the site palette: porcelain, carbon and ultramarine.
+   Selectors are doubled (.x.x) so the site's global form and button rules cannot override them. */
+
+.card.card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 28px auto 0;
+  padding: 28px 28px 24px;
+  border-radius: 28px;
+  color: var(--porcelain);
+  text-align: center;
+}
+@media (max-width: 420px) { .card.card { padding: 24px 18px 20px; border-radius: 24px; } }
+
+.top { display: grid; gap: 14px; justify-items: center; }
+.label.label {
+  margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(232, 235, 237, 0.62);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(232, 235, 237, 0.22); transition: background-color .25s; }
+.dot.on { background: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.28); }
+
+/* Fixed height so the card does not jump between a row of pills and the phone box. */
+.stage { min-height: 232px; display: grid; align-items: start; margin-top: 22px; overflow: hidden; padding: 4px; margin-inline: -4px; }
+.step { display: grid; justify-items: center; gap: 22px; }
+.step > form { display: grid; justify-items: center; gap: 22px; width: 100%; }
+
+.q.q {
+  margin: 0; font: 700 clamp(1.45rem, 4.6vw, 1.75rem)/1.2 var(--font-sans); letter-spacing: -.015em;
+  color: var(--porcelain); outline: none; text-wrap: balance; text-transform: none;
+}
+.q.q::before { display: none; }
+
+/* Answers wrap in centered rows, two across on a phone. */
+.options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+.pill.pill {
+  min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+  font: 500 16px/1 var(--font-sans); color: var(--porcelain);
+  background: rgba(232, 235, 237, 0.06); border: 1px solid rgba(232, 235, 237, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: border-color .18s, background-color .18s, color .18s, transform .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .pill.pill:hover { border-color: var(--porcelain); background: rgba(232, 235, 237, 0.14); } }
+.pill.pill:active { transform: scale(.96); }
+.pill.pill[aria-pressed="true"] { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); }
+.pill.pill:focus-visible, .go.go:focus-visible, .back.back:focus-visible, .input.input:focus-visible {
+  outline: 2px solid var(--ultra); outline-offset: 3px;
+}
+
+.input.input {
+  width: 100%; max-width: 340px; min-height: 52px; padding: 0 16px; border-radius: 14px;
+  font: 500 18px/1 var(--font-sans); text-align: center; color: var(--porcelain);
+  background: rgba(23, 25, 29, 0.5); border: 1px solid rgba(232, 235, 237, 0.4);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.input.input::placeholder { color: rgba(232, 235, 237, 0.45); }
+.input.input:focus { border-color: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.45), inset 0 2px 8px rgba(0, 0, 0, 0.35); background: rgba(23, 25, 29, 0.6); }
+.input.input[aria-invalid="true"] { border-color: var(--porcelain); }
+
+.go.go {
+  min-height: 50px; padding: 0 30px; border-radius: 999px; cursor: pointer;
+  font: 700 17px/1 var(--font-sans); color: var(--porcelain); background: var(--ultra); border: 0;
+  box-shadow: 0 10px 26px -10px rgba(36, 76, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform .18s, filter .18s;
+}
+@media (hover: hover) { .go.go:hover:not(:disabled) { filter: brightness(1.12); } }
+.go.go:active:not(:disabled) { transform: scale(.97); }
+.go.go:disabled { opacity: .6; cursor: progress; }
+
+.back.back {
+  background: none; border: 0; padding: 8px 12px; cursor: pointer; min-height: 40px;
+  font: 500 14px/1 var(--font-sans); color: rgba(232, 235, 237, 0.7); text-decoration: underline; text-underline-offset: 4px;
+}
+@media (hover: hover) { .back.back:hover:not(:disabled) { color: var(--porcelain); } }
+
+.done { display: grid; justify-items: center; gap: 22px; padding-top: 18px; }
+.badge {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--ultra); color: var(--porcelain);
+  box-shadow: 0 10px 28px -8px rgba(36, 76, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.live.live { min-height: 22px; margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--porcelain); font-weight: 600; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Slide out to the left, then the next question slides in from the right (and the reverse for Back). */
+.step[data-phase="out"] { opacity: 0; transform: translateX(calc(var(--dir) * -28px)); transition: opacity .14s ease-in, transform .14s ease-in; }
+.step[data-phase="in"] { animation: lead-in .2s ease-out both; }
+@keyframes lead-in {
+  from { opacity: 0; transform: translateX(calc(var(--dir) * 28px)); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step[data-phase="out"] { transform: none; }
+  .step[data-phase="in"] { animation-name: lead-fade; }
+  @keyframes lead-fade { from { opacity: 0; } to { opacity: 1; } }
+  .pill.pill, .go.go { transition: none; }
+}

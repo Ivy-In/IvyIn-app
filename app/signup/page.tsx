@@ -31,10 +31,6 @@ export default async function SignupPage({
         <AuthBrand />
         <div className="card">
           <h1>Enter your access code</h1>
-          <p className="muted">
-            IvyIn accounts are for clients who have enrolled. Enter the 6-character code your advisor gave you.
-            The code changes every day.
-          </p>
           {sp.error === "code" && <p className="error" role="alert">That code is not right. Check with your advisor.</p>}
           {sp.error === "pass" && <p className="error" role="alert">Your code has expired. Enter today&apos;s code.</p>}
           <form action={enterCode}>

@@ -1,5 +1,5 @@
 /* The December Sprint as the reel's "Render queue" panel (scene 10) floating over the cube wave (scene 4). */
-.stage { position: relative; margin: 0 -28px 32px; padding: 96px 28px; min-height: 640px; display: grid; place-items: center; color: var(--porcelain); overflow: hidden; isolation: isolate; }
+.stage { scroll-margin-top: 96px; position: relative; margin: 0 -28px 32px; padding: 96px 28px; min-height: 640px; display: grid; place-items: center; color: var(--porcelain); overflow: hidden; isolation: isolate; }
 .stage > :global(.rl-x) { color: rgba(232, 235, 237, 0.7); }
 .stage > div:not(:first-child) { position: relative; z-index: 1; width: 100%; display: grid; place-items: center; }
 

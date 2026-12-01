@@ -17,6 +17,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     ["/admin/users", "Users", unread.counts.signup],
     ["/admin/inquiries", "Inquiries", unread.counts.inquiry],
     ["/admin/applications", "Applications", unread.counts.application],
+    ["/admin/leads", "Quick leads", 0],
+    ["/admin/intakes", "Student forms", 0],
     ["/admin/cms", "Content", 0],
     ["/admin/announcements", "Announcements", 0],
     ["/admin/events", "Events", 0],
