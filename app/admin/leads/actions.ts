@@ -20,3 +20,16 @@ export async function deleteLead(formData: FormData) {
   await ctx.supabase.from("leads").delete().eq("id", id);
   revalidatePath("/admin/leads");
 }
+
+// Moves a lead to the other pile when the automatic sort got it wrong.
+export async function setLeadKind(formData: FormData) {
+  const ctx = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const kind = formData.get("kind") === "solicitation" ? "solicitation" : "genuine";
+  if (!id) return;
+  await ctx.supabase
+    .from("leads")
+    .update({ kind, kind_reason: kind === "genuine" ? "Moved to genuine by an admin" : "Moved to solicitation by an admin" })
+    .eq("id", id);
+  revalidatePath("/admin/leads");
+}

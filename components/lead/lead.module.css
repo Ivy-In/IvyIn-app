@@ -23,7 +23,7 @@
 .dot.on { background: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.28); }
 
 /* Fixed height so the card does not jump between a row of pills and the phone box. */
-.stage { min-height: 232px; display: grid; align-items: start; margin-top: 22px; overflow: hidden; padding: 4px; margin-inline: -4px; }
+.stage { min-height: 300px; display: grid; align-items: start; margin-top: 22px; overflow: hidden; padding: 4px; margin-inline: -4px; }
 .step { display: grid; justify-items: center; gap: 22px; }
 .step > form { display: grid; justify-items: center; gap: 22px; width: 100%; }
 
@@ -59,6 +59,17 @@
 .input.input::placeholder { color: rgba(232, 235, 237, 0.45); }
 .input.input:focus { border-color: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.45), inset 0 2px 8px rgba(0, 0, 0, 0.35); background: rgba(23, 25, 29, 0.6); }
 .input.input[aria-invalid="true"] { border-color: var(--porcelain); }
+
+/* Optional note under the phone box. Same look as the phone box, a little shorter text. */
+.note.note {
+  width: 100%; max-width: 340px; min-height: 64px; padding: 12px 16px; border-radius: 14px; resize: none;
+  font: 500 16px/1.4 var(--font-sans); text-align: center; color: var(--porcelain);
+  background: rgba(23, 25, 29, 0.5); border: 1px solid rgba(232, 235, 237, 0.4);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.note.note::placeholder { color: rgba(232, 235, 237, 0.45); }
+.note.note:focus { border-color: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.45), inset 0 2px 8px rgba(0, 0, 0, 0.35); background: rgba(23, 25, 29, 0.6); }
+.note.note:focus-visible { outline: 2px solid var(--ultra); outline-offset: 3px; }
 
 .go.go {
   min-height: 50px; padding: 0 30px; border-radius: 999px; cursor: pointer;

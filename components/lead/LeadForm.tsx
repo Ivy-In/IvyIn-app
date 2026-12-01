@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { LEAD_STEPS, LEAD_COPY, cleanPhone } from "@/lib/lead";
+import { LEAD_STEPS, LEAD_COPY, MAX_MESSAGE, cleanPhone } from "@/lib/lead";
 import css from "./lead.module.css";
 
 // A short form that asks one question at a time. Tap an answer and it moves on by itself; the last
@@ -17,6 +17,7 @@ export function LeadForm() {
   const [index, setIndex] = useState(0); // equal to `total` on the success screen
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [dir, setDir] = useState<1 | -1>(1);
   const [error, setError] = useState("");
@@ -83,7 +84,7 @@ export function LeadForm() {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers, phone: cleaned, pageUrl: window.location.href, timestamp: new Date().toISOString(), website }),
+        body: JSON.stringify({ answers, phone: cleaned, message: message.trim(), pageUrl: window.location.href, timestamp: new Date().toISOString(), website }),
       });
       if (res.ok) {
         go(total, 1);
@@ -150,6 +151,17 @@ export function LeadForm() {
                 aria-invalid={!!error}
                 aria-describedby="lead-live"
                 onChange={(e) => setPhone(e.target.value)}
+              />
+              <label className={css.sr} htmlFor="lead-message">Anything else we should know (optional)</label>
+              <textarea
+                id="lead-message"
+                className={css.note}
+                name="message"
+                rows={2}
+                maxLength={MAX_MESSAGE}
+                placeholder={step.messagePlaceholder}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
               />
               <div className={css.hp} aria-hidden="true">
                 <label htmlFor="lead-website">Leave this empty</label>

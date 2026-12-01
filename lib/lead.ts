@@ -5,7 +5,7 @@
 // as the phone step: it is the one that submits.
 
 export type ChoiceStep = { id: string; label: string; kind: "choice"; question: string; options: string[] };
-export type PhoneStep = { id: string; label: string; kind: "phone"; question: string; placeholder: string; submitLabel: string };
+export type PhoneStep = { id: string; label: string; kind: "phone"; question: string; placeholder: string; messagePlaceholder: string; submitLabel: string };
 export type LeadStep = ChoiceStep | PhoneStep;
 
 export const LEAD_STEPS: LeadStep[] = [
@@ -29,9 +29,13 @@ export const LEAD_STEPS: LeadStep[] = [
     kind: "phone",
     question: "Where should we text you?",
     placeholder: "(555) 123-4567",
+    messagePlaceholder: "Anything else we should know? (optional)",
     submitLabel: "Send it over",
   },
 ];
+
+// The optional note on the last step. It is also what the solicitation check reads (lib/lead-triage.ts).
+export const MAX_MESSAGE = 600;
 
 export const LEAD_COPY = {
   done: "Done. We'll text you soon.",
