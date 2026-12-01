@@ -6,6 +6,7 @@ import css from "./sprint.module.css";
 // A limited-time offer, styled like the reel's "Render queue" settings panel floating over the
 // cube wave. The terms are written here, so change them in this file.
 const PRICE = "$399";
+const WAS = "$499"; // the old price, shown crossed out
 const POINTS: { head: string; body: string }[] = [
   { head: "Edits every 3 days", body: "Essay and supplemental feedback, again and again." },
   { head: "A call every week", body: "Guaranteed. Pick a founder or a consultant, subject to their availability." },
@@ -38,7 +39,7 @@ export function SprintDeal() {
             ))}
           </ul>
           <div className={css.foot}>
-            <p className={css.price}><b>{PRICE}</b><span>for all 4 weeks</span></p>
+            <p className={css.price}><s className={css.was}><span className={css.sr}>Was </span>{WAS}</s><b>{PRICE}</b><span>for all 4 weeks</span></p>
             <Link className={css.go} href="/#contact">Claim the sprint</Link>
           </div>
         </div>

@@ -16,7 +16,7 @@ export function ContactSection(_props: { sent?: string; error?: string }) {
           <SectionHead eyebrow="Contact" title="Get Started" />
           <a className={css.offer} href="/#sprint">
             <b>December Sprint</b>
-            <span>$399 &middot; Dec 1 to Jan 1</span>
+            <span><s style={{ opacity: 0.6, textDecorationThickness: "2px" }}><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Was </span>$499</s> $399 &middot; Dec 1 to Jan 1</span>
           </a>
         </div>
         <Reveal from="up">
