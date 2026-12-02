@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { LEAD_STEPS, LEAD_COPY, MAX_MESSAGE, cleanPhone } from "@/lib/lead";
+import { LEAD_STEPS, LEAD_COPY, MAX_MESSAGE, cleanName, cleanPhone } from "@/lib/lead";
 import { triageLead, KIND_LABEL } from "@/lib/lead-triage";
 import { notifyTeam, textOwner } from "@/lib/team-mail";
 
@@ -45,6 +45,9 @@ export async function POST(req: Request) {
   // Honeypot: a hidden field real visitors never fill in. Bots that do get a fake success.
   if (typeof body.website === "string" && body.website.trim() !== "") return NextResponse.json({ ok: true });
 
+  const name = typeof body.name === "string" ? cleanName(body.name) : null;
+  if (!name) return bad(LEAD_COPY.invalidName);
+
   const phone = typeof body.phone === "string" ? cleanPhone(body.phone) : null;
   if (!phone) return bad(LEAD_COPY.invalidPhone);
 
@@ -63,7 +66,7 @@ export async function POST(req: Request) {
     typeof body.message === "string" ? body.message.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, MAX_MESSAGE) : "";
 
   // Sort it: genuine contact or solicitation. See lib/lead-triage.ts for how.
-  const triage = triageLead({ message, phone });
+  const triage = triageLead({ message, phone, name });
 
   const rawUrl = typeof body.pageUrl === "string" ? body.pageUrl.slice(0, 300) : "";
   const pageUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : null;
@@ -75,7 +78,7 @@ export async function POST(req: Request) {
     const supabase = await createClient();
     const full = await supabase
       .from("leads")
-      .insert({ answers, phone, page_url: pageUrl, message: message || null, kind: triage.kind, kind_reason: triage.reason });
+      .insert({ answers, name, phone, page_url: pageUrl, message: message || null, kind: triage.kind, kind_reason: triage.reason });
     saved = !full.error;
     // If the 0019 migration has not been run yet, save the lead the old way so nothing is lost.
     if (full.error) {
@@ -88,12 +91,12 @@ export async function POST(req: Request) {
 
   const genuine = triage.kind === "genuine";
   const lines = LEAD_STEPS.filter((s) => s.kind === "choice").map((s) => `${s.label}: ${answers[s.id]}`);
-  const summary = [...lines, `Phone: ${phone}`, message ? `Message: ${message}` : ""].filter(Boolean).join("\n");
+  const summary = [`Name: ${name}`, ...lines, `Phone: ${phone}`, message ? `Message: ${message}` : ""].filter(Boolean).join("\n");
   const headline = genuine
     ? `${KIND_LABEL.genuine}: a real student or family. Text them back.`
     : `${KIND_LABEL.solicitation}: ${triage.reason}. No reply needed unless it looks wrong.`;
   const subject = genuine
-    ? `GENUINE CONTACT: ${answers.need}, ${answers.grade} grade, ${phone}`
+    ? `GENUINE CONTACT: ${name}, ${answers.need}, ${answers.grade} grade, ${phone}`
     : `SOLICITATION: ${triage.reason.replace(/^Looks like a sales pitch: /, "")}`.slice(0, 120);
   const footer = genuine
     ? "Leads also show in the admin Quick leads page."
@@ -102,7 +105,7 @@ export async function POST(req: Request) {
   // Texts go out for genuine contacts only, so the owner's phone stays quiet for junk.
   const [emailed, texted] = await Promise.all([
     notifyTeam(subject, `${headline}\n\n${summary}\n\n${pageUrl ? `From: ${pageUrl}\n\n` : ""}${footer}`),
-    genuine ? textOwner(`New IvyIn lead. ${lines.join(", ")}. Phone: ${phone}${message ? `. "${message.slice(0, 160)}"` : ""}`) : Promise.resolve(false),
+    genuine ? textOwner(`New IvyIn lead from ${name}. ${lines.join(", ")}. Phone: ${phone}${message ? `. "${message.slice(0, 160)}"` : ""}`) : Promise.resolve(false),
   ]);
 
   if (!saved && !emailed && !texted) return bad(LEAD_COPY.failed, 500);

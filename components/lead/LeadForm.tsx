@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { LEAD_STEPS, LEAD_COPY, MAX_MESSAGE, cleanPhone } from "@/lib/lead";
+import { LEAD_STEPS, LEAD_COPY, MAX_MESSAGE, MAX_NAME, cleanName, cleanPhone } from "@/lib/lead";
 import css from "./lead.module.css";
 
 // A short form that asks one question at a time. Tap an answer and it moves on by itself; the last
@@ -16,6 +16,7 @@ export function LeadForm() {
   const total = LEAD_STEPS.length;
   const [index, setIndex] = useState(0); // equal to `total` on the success screen
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -73,6 +74,11 @@ export function LeadForm() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
+    const cleanedName = cleanName(name);
+    if (!cleanedName) {
+      setError(LEAD_COPY.invalidName);
+      return;
+    }
     const cleaned = cleanPhone(phone);
     if (!cleaned) {
       setError(LEAD_COPY.invalidPhone);
@@ -84,7 +90,7 @@ export function LeadForm() {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers, phone: cleaned, message: message.trim(), pageUrl: window.location.href, timestamp: new Date().toISOString(), website }),
+        body: JSON.stringify({ answers, name: cleanedName, phone: cleaned, message: message.trim(), pageUrl: window.location.href, timestamp: new Date().toISOString(), website }),
       });
       if (res.ok) {
         go(total, 1);
@@ -137,6 +143,20 @@ export function LeadForm() {
           {step && step.kind === "phone" && (
             <form onSubmit={submit} noValidate>
               <h3 className={css.q} id={`lead-q-${step.id}`} ref={heading} tabIndex={-1}>{step.question}</h3>
+              <label className={css.sr} htmlFor="lead-name">Your name</label>
+              <input
+                id="lead-name"
+                className={css.input}
+                type="text"
+                autoComplete="name"
+                name="name"
+                placeholder={step.namePlaceholder}
+                value={name}
+                maxLength={MAX_NAME}
+                aria-invalid={!!error && !cleanName(name)}
+                aria-describedby="lead-live"
+                onChange={(e) => setName(e.target.value)}
+              />
               <label className={css.sr} htmlFor="lead-phone">Phone number</label>
               <input
                 id="lead-phone"

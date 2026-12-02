@@ -10,6 +10,7 @@ type Row = {
   handled: boolean;
   created_at: string;
   message?: string | null;
+  name?: string | null;
   kind?: "genuine" | "solicitation" | null;
   kind_reason?: string | null;
 };
@@ -22,7 +23,7 @@ export default async function LeadsPage() {
   let rows: Row[] = [];
   const sorted = await ctx.supabase
     .from("leads")
-    .select("id, answers, phone, page_url, handled, created_at, message, kind, kind_reason")
+    .select("id, answers, phone, page_url, handled, created_at, message, kind, kind_reason, name")
     .order("created_at", { ascending: false })
     .limit(300);
   if (!sorted.error) {
@@ -48,7 +49,7 @@ export default async function LeadsPage() {
         <span className="muted">{r.kind_reason ?? (isGenuine ? "Answered the questions and left a phone number" : "")}</span>
       </p>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-        <strong><a href={`sms:${r.phone}`}>{r.phone}</a></strong>
+        <strong>{r.name ? `${r.name} · ` : ""}<a href={`sms:${r.phone}`}>{r.phone}</a></strong>
         <span className="muted">{new Date(r.created_at).toLocaleString()}</span>
       </div>
       <p>

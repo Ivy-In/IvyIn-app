@@ -50,7 +50,7 @@ function fakePhone(phone: string): boolean {
   return false;
 }
 
-export function triageLead(input: { message?: string | null; phone: string }): Triage {
+export function triageLead(input: { message?: string | null; phone: string; name?: string | null }): Triage {
   const message = (input.message ?? "").trim();
   let score = 0;
   const why: string[] = [];
@@ -58,6 +58,12 @@ export function triageLead(input: { message?: string | null; phone: string }): T
   if (fakePhone(input.phone)) {
     score += 3;
     why.push("fake-looking phone number");
+  }
+
+  // A link or email address typed into the name box is a bot or a pitch, never a person's name.
+  if (/https?:\/\/|www\.|@|\.(com|net|org|io|co|ai|biz|xyz)\b/i.test(input.name ?? "")) {
+    score += 3;
+    why.push("a link in the name box");
   }
 
   if (message) {

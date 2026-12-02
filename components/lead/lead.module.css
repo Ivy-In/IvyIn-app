@@ -23,7 +23,7 @@
 .dot.on { background: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.28); }
 
 /* Fixed height so the card does not jump between a row of pills and the phone box. */
-.stage { min-height: 300px; display: grid; align-items: start; margin-top: 22px; overflow: hidden; padding: 4px; margin-inline: -4px; }
+.stage { min-height: 372px; display: grid; align-items: start; margin-top: 22px; overflow: hidden; padding: 4px; margin-inline: -4px; }
 .step { display: grid; justify-items: center; gap: 22px; }
 .step > form { display: grid; justify-items: center; gap: 22px; width: 100%; }
 
