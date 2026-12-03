@@ -122,3 +122,4 @@
 .stage { min-height: 0; margin-top: 16px; }
 .step { gap: 16px; }
 .step > form { gap: 14px; }
+.dot.on { background: var(--orange, #C3772C); }

@@ -67,3 +67,11 @@ input, textarea, select, .mk-form input, .mk-form textarea, .mk-form select { bo
 .mk .rl-title p.mk-pills { margin-bottom: 20px !important; }
 .mk-footer.rl-foot { padding: 40px 0 28px !important; }
 section[id] { scroll-margin-top: 90px; }
+
+/* Small orange accents. Used for markers, tags and hover, never for big fills or body text. */
+:root { --orange: #C3772C; }
+::selection { background: var(--orange); color: var(--carbon); }
+.mk-banner p a { color: var(--orange) !important; }
+.card > h3:first-child::before, .card > h2:first-child::before { background: var(--orange) !important; }
+.rl-foot nav a:hover { color: var(--orange) !important; }
+.mk-btn-ghost:hover { border-color: var(--orange) !important; }

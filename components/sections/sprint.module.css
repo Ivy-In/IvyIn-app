@@ -61,3 +61,4 @@
 /* ---- Square boxes, tighter spacing. ---- */
 .modal.modal { border-radius: 0; }
 .stage { padding: 0 28px; margin-bottom: 16px; }
+.tag.tag { background: var(--orange, #C3772C); color: var(--carbon); }
