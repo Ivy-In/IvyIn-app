@@ -70,3 +70,7 @@
 .item[data-open="true"] .icon { transform: rotate(180deg); transition: transform .45s var(--snap); }
 .tag { border-radius: 999px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 .side :global(.mk-btn), .foot :global(.mk-btn) { font-size: 15px !important; white-space: nowrap; }
+
+/* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
+.topic[aria-selected="true"] { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); }
+.ask { background: rgba(232, 235, 237, 0.03); border-color: rgba(232, 235, 237, 0.2); }

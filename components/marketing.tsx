@@ -6,10 +6,6 @@ import { titleCase } from "@/lib/titlecase";
 import type { ReactNode } from "react";
 import type { PageContent } from "@/lib/content";
 import { getContext } from "@/lib/auth";
-import { HeroMap } from "@/components/home/HeroMap";
-import { Words } from "@/components/home/Words";
-import { GooBlob } from "@/components/reel/GooBlob";
-import { TitleFrame } from "@/components/reel/TitleFrame";
 
 const NAV = [
   { href: "/#how-it-works", label: "How It Works" },
@@ -65,8 +61,6 @@ export async function Footer() {
   const socials = [["Instagram", sig.instagram, ICONS.instagram], ["LinkedIn", sig.linkedin, ICONS.linkedin], ["WhatsApp", sig.whatsapp, ICONS.whatsapp]] as const;
   return (
     <footer className="mk-footer rl-foot">
-      <GooBlob />
-      <span className="rl-x tl" aria-hidden="true" /><span className="rl-x tr" aria-hidden="true" />
       <div className="mk-wrap" style={{ display: "grid", gap: "32px 48px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", alignItems: "start" }}>
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -151,13 +145,10 @@ export function PageBody({
   return (
     <>
       <section className="mk-hero rl-title" data-home={pills ? "" : undefined}>
-        <TitleFrame label={content.eyebrow ?? "College consulting"} />
         {art && !pills && <Cut art={art} tilt={tilt} />}
-        {pills && <HeroMap />}
         <div className="mk-wrap">
-          {pills && <p className="rl-wordmark" aria-hidden="true">ivyin<b /></p>}
           {content.eyebrow && <div className="mk-eyebrow">{content.eyebrow}</div>}
-          <h1 data-hero-h1={pills ? "" : undefined}>{pills ? <Words text={titleCase(content.headline)} /> : titleCase(content.headline)}</h1>
+          <h1 data-hero-h1={pills ? "" : undefined}>{titleCase(content.headline)}</h1>
           {content.lede && <p className="mk-lede">{content.lede}</p>}
           {pills && (
             <p className="mk-pills">

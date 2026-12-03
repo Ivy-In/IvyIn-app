@@ -54,7 +54,7 @@ export function CmsView({
       <div className={css.wrap}>
         <Reveal className={css.head}>
           {!noEyebrow && <p className={css.eyebrow}>{c.eyebrow ?? eyebrow}</p>}
-          <h2 className={css.h2} id={`${id}-h`}><Words text={titleCase(headline ?? c.headline)} accent /></h2>
+          <h2 className={css.h2} id={`${id}-h`}><Words text={titleCase(headline ?? c.headline)} /></h2>
         </Reveal>
 
         {lead}
@@ -62,7 +62,7 @@ export function CmsView({
         {items.length > 0 && (
           <div className={css.cards} data-n3={items.length % 3} data-n2={items.length % 2} data-steps={id === "how-it-works" ? "" : undefined}>
             {items.map((it, i) => (
-              <Reveal key={i} delay={(i % 3) * 110} from="tilt">
+              <Reveal key={i} delay={(i % 3) * 110} from="up">
                 {"pricing" in it ? (
                   <PricingToggle {...it.pricing} />
                 ) : (

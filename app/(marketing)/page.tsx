@@ -10,13 +10,9 @@ import { Testimonials } from "@/components/sections/Extras";
 import { SprintDeal } from "@/components/sections/SprintDeal";
 import { CmsSection } from "@/components/sections/CmsSection";
 import { EventsSection } from "@/components/sections/EventsSection";
-import { ScrollFX } from "@/components/home/ScrollFX";
-import { HeroVideo } from "@/components/home/HeroVideo";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { KineticType } from "@/components/reel/KineticType";
 import { getPage } from "@/lib/content";
-import css from "@/components/home/home.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "IvyIn: College consulting, from students who just went through it" },
@@ -45,7 +41,6 @@ export default async function Home({
           description: "America's Premier College Consulting Group. Private, one-on-one college application help from advisors who recently went through the process.",
         }}
       />
-      <ScrollFX />
       <div className="mk-banner">
         <p>
           Opportunities open now for consultants.{" "}
@@ -53,8 +48,7 @@ export default async function Home({
         </p>
       </div>
 
-      <div id="home" className={css.heroBg}>
-        <HeroVideo />
+      <div id="home">
         <PageBody
           heroOnly
           content={await getPage("home")}
@@ -69,7 +63,6 @@ export default async function Home({
       <LogoWall />
 
       <CmsSection id="how-it-works" slug="how-it-works" eyebrow="How it works" tone="flat" />
-      <KineticType />
       <CmsSection id="services" slug="services" eyebrow="Services" tone="glow" headline="All-in-One Packages" noEyebrow lead={<SprintDeal />} />
       <CmsSection id="about" slug="about" eyebrow="About" tone="glow">
         <div style={{ marginTop: 28 }}>

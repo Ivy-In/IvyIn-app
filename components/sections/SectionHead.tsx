@@ -7,7 +7,7 @@ export function SectionHead({ eyebrow, title, wide }: { eyebrow?: string; title:
   return (
     <Reveal className={css.head}>
       {eyebrow && <p className={css.eyebrow}>{eyebrow}</p>}
-      <h2 className={wide ? `${css.h2} ${css.h2wide}` : css.h2}><Words text={title} accent /></h2>
+      <h2 className={wide ? `${css.h2} ${css.h2wide}` : css.h2}><Words text={title} /></h2>
     </Reveal>
   );
 }

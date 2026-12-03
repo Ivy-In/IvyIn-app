@@ -75,3 +75,7 @@
 .tag { border-radius: 999px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
 .meta { font-weight: 600; }
 .arrows button { border-radius: 50%; border-width: 1px; border-color: rgba(232, 235, 237, 0.3); }
+
+/* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
+.tab[aria-selected="true"] { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); }
+@media (hover: hover) { .arrows button:hover { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); } }

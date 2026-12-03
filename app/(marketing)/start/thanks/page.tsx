@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TitleFrame } from "@/components/reel/TitleFrame";
 
 export const metadata: Metadata = { title: "Student form received", robots: { index: false, follow: false } };
 
 export default function Thanks() {
   return (
     <section className="mk-hero rl-title">
-      <TitleFrame label="Students" />
       <div className="mk-wrap">
         <div className="mk-eyebrow">Student form received</div>
         <h1>Thank you!</h1>

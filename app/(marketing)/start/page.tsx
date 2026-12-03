@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { IntakeForm } from "./IntakeForm";
-import { TitleFrame } from "@/components/reel/TitleFrame";
 
 export const metadata: Metadata = {
   title: "Student form",
@@ -12,7 +11,6 @@ export default function Start() {
   return (
     <>
       <section className="mk-hero rl-title">
-        <TitleFrame label="Students" />
         <div className="mk-wrap">
           <div className="mk-eyebrow">Students and families</div>
           <h1>Tell us about the student</h1>

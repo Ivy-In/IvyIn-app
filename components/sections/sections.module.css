@@ -138,3 +138,15 @@
 .guide.guide { border-radius: 20px; border-width: 1px; border-color: rgba(232, 235, 237, 0.16); }
 .apply.apply { border-radius: 24px; }
 .offer.offer { border-radius: 18px; }
+
+/* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
+.glow, .deep, .flat, .final { background: none; }
+.grain::before { display: none; }
+.eyebrow.eyebrow::before { background: rgba(232, 235, 237, 0.5); }
+.card.card { background: rgba(232, 235, 237, 0.03); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.card.card::after { display: none; }
+.card[data-active] { border-color: rgba(232, 235, 237, 0.5) !important; box-shadow: none !important; }
+.offer.offer { background: transparent; border: 1px solid rgba(232, 235, 237, 0.28); }
+.offer.offer:hover { background: rgba(232, 235, 237, 0.06); color: var(--porcelain) !important; }
+.closing { background: rgba(232, 235, 237, 0.04); border: 1px solid rgba(232, 235, 237, 0.14); }
+.closing h3 { color: var(--porcelain); }

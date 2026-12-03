@@ -112,3 +112,6 @@
   @keyframes lead-fade { from { opacity: 0; } to { opacity: 1; } }
   .pill.pill, .go.go { transition: none; }
 }
+
+/* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
+.dot.on { background: var(--porcelain); box-shadow: none; }
