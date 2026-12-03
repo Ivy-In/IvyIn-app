@@ -74,3 +74,6 @@
 /* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
 .topic[aria-selected="true"] { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); }
 .ask { background: rgba(232, 235, 237, 0.03); border-color: rgba(232, 235, 237, 0.2); }
+
+/* ---- Square boxes, tighter spacing. ---- */
+.ask, .item, .item button, .search input { border-radius: 0 !important; }

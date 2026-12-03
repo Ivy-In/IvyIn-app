@@ -21,3 +21,7 @@
 .btn.btn:focus-visible { outline: 2px solid var(--porcelain); outline-offset: 3px; }
 @media (max-width: 640px) { .btn.btn { width: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .btn.btn, .btn.btn::after { transition: none; } }
+
+/* ---- Square boxes, tighter spacing. ---- */
+.card.card { border-radius: 0; }
+.band { padding: 20px 0 0; }

@@ -115,3 +115,10 @@
 
 /* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
 .dot.on { background: var(--porcelain); box-shadow: none; }
+
+/* ---- Square boxes, tighter spacing. ---- */
+.card.card { border-radius: 0; margin-top: 16px; padding: 28px clamp(20px, 4vw, 40px) 20px; }
+.input.input, .note.note { border-radius: 0; }
+.stage { min-height: 0; margin-top: 16px; }
+.step { gap: 16px; }
+.step > form { gap: 14px; }

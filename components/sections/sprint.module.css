@@ -57,3 +57,7 @@
 .stage { min-height: 0; padding: 16px 28px 8px; }
 .stage > div { position: relative; z-index: 1; width: 100%; display: grid; place-items: center; }
 .modal { box-shadow: 0 0 0 1px rgba(232, 235, 237, .4); }
+
+/* ---- Square boxes, tighter spacing. ---- */
+.modal.modal { border-radius: 0; }
+.stage { padding: 0 28px; margin-bottom: 16px; }

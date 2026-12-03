@@ -79,3 +79,6 @@
 /* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
 .tab[aria-selected="true"] { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); }
 @media (hover: hover) { .arrows button:hover { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); } }
+
+/* ---- Square boxes, tighter spacing. ---- */
+.mcard { border-radius: 0; }

@@ -153,3 +153,6 @@
 /* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
 .field, .field:nth-child(3n + 2), .field:nth-child(3n) { background: transparent; color: var(--porcelain); border: 1px solid rgba(232, 235, 237, 0.28); }
 .stats { background: var(--carbon); }
+
+/* ---- Square boxes, tighter spacing. ---- */
+.dash { border-radius: 0; }

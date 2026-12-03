@@ -53,3 +53,17 @@ body, body:has(.mk) { background: var(--carbon) !important; background-image: no
 
 /* No moving sheen on glass boxes. */
 [data-lg][data-lg][data-lg]::before, [data-lg][data-lg][data-lg]::after { display: none !important; }
+
+/* ---- Square boxes, tighter spacing. ---- */
+
+/* Square boxes everywhere (buttons and small tags stay pill shaped). */
+:root { --r-xl: 0px; --r-lg: 0px; --r-md: 0px; }
+.card, .mk .mk-card, .mk-cal, .mk-locked, .auth-card, form.card, main.wrap > .card, [data-lg][data-lg] { border-radius: 0 !important; }
+input, textarea, select, .mk-form input, .mk-form textarea, .mk-form select { border-radius: 0 !important; }
+
+/* Less dead space. */
+.mk .mk-hero.rl-title { padding: 56px 0 36px !important; }
+@media (max-width: 900px) { .mk .mk-hero.rl-title { padding: 40px 0 28px !important; } }
+.mk .rl-title p.mk-pills { margin-bottom: 20px !important; }
+.mk-footer.rl-foot { padding: 40px 0 28px !important; }
+section[id] { scroll-margin-top: 90px; }
