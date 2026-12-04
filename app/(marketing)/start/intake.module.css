@@ -22,3 +22,10 @@
 .fine { margin: 0; font-size: 14px; opacity: .8; }
 
 @media (max-width: 640px) { .form.form { gap: 28px; } }
+
+/* ---- Light (Byline) style ---- */
+.num { font: 800 16px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em; color: #244CFF; }
+.title { font: 800 clamp(1.3rem, 2.6vw, 1.7rem)/1.1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.03em; text-transform: none; color: #17191D; }
+.legend::after { background: #CFD4D9; }
+.note, .fine { color: #4A4F58; opacity: 1; }
+.chips li { font: 600 13px/1 "Inter", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #1E2A55; background: #CCD6FF; border: 0; box-shadow: none; }

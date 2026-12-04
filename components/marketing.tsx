@@ -1,49 +1,57 @@
 import Link from "next/link";
 import { NavLinks } from "@/components/NavLinks";
 import { anchorHref } from "@/lib/anchors";
-import { loadSignature } from "@/lib/mail";
+import { loadSignature, telHref } from "@/lib/mail";
+import { MobileMenu } from "@/components/bl/MobileMenu";
 import { titleCase } from "@/lib/titlecase";
 import type { ReactNode } from "react";
 import type { PageContent } from "@/lib/content";
 import { getContext } from "@/lib/auth";
 
 const NAV = [
-  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#how-it-works", label: "How it works" },
   { href: "/#services", label: "Services" },
   { href: "/#about", label: "Mentors" },
   { href: "/#events", label: "Events" },
-  { href: "/#resources", label: "Resources / FAQ" },
+  { href: "/#resources", label: "FAQ" },
   { href: "/#contact", label: "Contact" },
 ];
 
 export async function Header() {
   // Signed-in visitors see a way back into the portal, and a log out button, instead of log in / sign up.
   const ctx = await getContext();
+  const auth = (menu: boolean) =>
+    ctx ? (
+      <>
+        <form action="/logout" method="post">
+          <button className="b-linkbtn" type="submit">Log out</button>
+        </form>
+        <Link className={`b-btn b-btn-ink b-btn-sm${menu ? " b-btn-block" : ""}`} href="/portal">My portal</Link>
+      </>
+    ) : (
+      <>
+        <Link href="/login">Log in</Link>
+        <Link className={`b-btn b-btn-ink b-btn-sm${menu ? " b-btn-block" : ""}`} href="/signup">Sign up</Link>
+      </>
+    );
   return (
-    <header className="mk-nav">
-      <div className="mk-wrap mk-nav-inner">
-        <Link href="/" className="mk-brand" aria-label="IvyIn home">
+    <header className="b-nav">
+      <div className="b-wrap b-nav-inner">
+        <Link href="/" className="b-logo" aria-label="IvyIn home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-header-light.png" alt="IvyIn" width={768} height={304} />
+          <img src="/brand/logo-header-dark.png" alt="IvyIn" width={768} height={304} />
         </Link>
-        <nav className="mk-links" aria-label="Main">
+        <nav className="b-links" aria-label="Main">
           <NavLinks items={NAV} />
         </nav>
-        <div className="mk-auth">
-          {ctx ? (
-            <>
-              <Link className="mk-btn mk-btn-primary" href="/portal">My Portal</Link>
-              <form action="/logout" method="post" style={{ display: "inline" }}>
-                <button className="mk-btn mk-btn-ghost" type="submit">Log Out</button>
-              </form>
-            </>
-          ) : (
-            <>
-              <Link className="mk-btn mk-btn-ghost" href="/login">Log In</Link>
-              <Link className="mk-btn mk-btn-primary" href="/signup">Sign Up</Link>
-            </>
-          )}
-        </div>
+        <div className="b-auth">{auth(false)}</div>
+        <MobileMenu>
+          <nav aria-label="Main">
+            {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
+          </nav>
+          <hr />
+          {auth(true)}
+        </MobileMenu>
       </div>
     </header>
   );
@@ -51,48 +59,53 @@ export async function Header() {
 
 const ICONS = {
   instagram: <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.2-2.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z" />,
-  linkedin: <path d="M4 9h4v11H4V9Zm2-5a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 6 4Zm5 5h3.8v1.6c.6-1.1 2-1.9 3.7-1.9 3.4 0 4 2.2 4 5.2V20h-4v-5.2c0-1.300-.1-2.800-1.900-2.800s-2.100 1.300-2.100 2.700V20h-4V9Z" />,
-  whatsapp: <path d="M12 2.5A9.500 9.500 0 0 0 3.800 16.800L2.500 21.500l4.800-1.300A9.500 9.500 0 1 0 12 2.500Zm5.400 13.500c-.2.700-1.300 1.300-1.900 1.400-.5.100-1.200.1-2-.1a14 14 0 0 1-5.700-4.900c-.8-1-1.400-2.200-1.400-3.400s.7-1.800 1-2.100c.2-.2.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2c.1.200.1.400 0 .6l-.4.600-.4.500c-.1.200-.3.300-.1.600.7 1.200 1.700 2.100 3 2.700.3.100.5.100.6-.1l.8-1c.2-.3.400-.2.600-.1l2 .9c.3.200.5.300.5.500.1.300.1.900-.2 1.600Z" />,
+  linkedin: <path d="M4 9h4v11H4V9Zm2-5a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 6 4Zm5 5h3.8v1.6c.6-1.1 2-1.9 3.7-1.9 3.4 0 4 2.2 4 5.2V20h-4v-5.2c0-1.3-.1-2.8-1.9-2.8s-2.1 1.3-2.1 2.7V20h-4V9Z" />,
+  phone: <path d="M6.6 2.6c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8L9.4 8.2a1 1 0 0 0-.2 1.1 13.5 13.5 0 0 0 5.5 5.5 1 1 0 0 0 1.1-.2l1.4-1.4c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8l-1.6 1.6c-.9.9-2.2 1.2-3.4.8A19 19 0 0 1 4.2 7.6c-.4-1.2-.1-2.5.8-3.4Z" />,
 };
 
-// Multi-column footer: where to go, ways to get involved, and the social links (edited in the admin Content page).
+// Footer: brand, social links and phone (edited in the admin Content page), and two link columns.
 export async function Footer() {
   const sig = await loadSignature();
-  const socials = [["Instagram", sig.instagram, ICONS.instagram], ["LinkedIn", sig.linkedin, ICONS.linkedin], ["WhatsApp", sig.whatsapp, ICONS.whatsapp]] as const;
   return (
-    <footer className="mk-footer rl-foot">
-      <div className="mk-wrap" style={{ display: "grid", gap: "32px 48px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", alignItems: "start" }}>
-        <div>
+    <footer className="b-wrap b-foot">
+      <div className="b-foot-grid">
+        <div className="b-foot-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-header-light.png" alt="IvyIn" width={140} height={55} style={{ height: "auto", marginBottom: 12 }} />
-          <p style={{ margin: "0 0 16px", maxWidth: "28ch" }}>{sig.tagline}</p>
-          <div style={{ display: "flex", gap: 10 }}>
-            {socials.map(([label, href, icon]) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} style={{ display: "inline-grid", placeItems: "center", width: 40, height: 40, border: "2px solid rgba(232, 235, 237, 0.4)", color: "var(--paper)" }}>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{icon}</svg>
-              </a>
-            ))}
+          <img src="/brand/logo-header-dark.png" alt="IvyIn" width={768} height={304} />
+          <p>{sig.tagline}</p>
+          <div className="b-socials">
+            <a href={sig.instagram} target="_blank" rel="noopener noreferrer" aria-label="IvyIn on Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{ICONS.instagram}</svg>
+            </a>
+            <a href={sig.linkedin} target="_blank" rel="noopener noreferrer" aria-label="IvyIn on LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{ICONS.linkedin}</svg>
+            </a>
+            <a className="phone" href={telHref(sig.phone)} aria-label={`Call IvyIn at ${sig.phone}`}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">{ICONS.phone}</svg>
+              {sig.phone}
+            </a>
           </div>
         </div>
         <nav aria-label="Explore">
-          <h2 style={{ fontSize: "1rem", marginBottom: 10, color: "var(--porcelain)" }}>Explore</h2>
-          <div style={{ display: "grid", gap: 6 }}>
+          <h2>Explore</h2>
+          <div>
             {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
           </div>
         </nav>
         <nav aria-label="Get involved">
-          <h2 style={{ fontSize: "1rem", marginBottom: 10, color: "var(--porcelain)" }}>Get Involved</h2>
-          <div style={{ display: "grid", gap: 6 }}>
-            <Link href="/start">Student Form</Link>
-            <Link href="/apply">Become a Consultant</Link>
-            <Link href="/guides">Admissions Guides</Link>
-            <Link href="/signup">Sign Up</Link>
-            <Link href="/login">Log In</Link>
+          <h2>Get involved</h2>
+          <div>
+            <Link href="/start">Student form</Link>
+            <Link href="/apply">Become a consultant</Link>
+            <Link href="/guides">Admissions guides</Link>
+            <Link href="/signup">Sign up</Link>
+            <Link href="/login">Log in</Link>
           </div>
         </nav>
       </div>
-      <div className="mk-wrap" style={{ marginTop: 32, paddingTop: 20, borderTop: "1px solid rgba(232, 235, 237, 0.18)" }}>
-        <span className="rl-label">© {new Date().getFullYear()} IvyIn &middot; College consulting from students who just got in</span>
+      <div className="b-foot-base">
+        <span>&copy; {new Date().getFullYear()} IvyIn</span>
+        <span>College consulting from students who just got in</span>
       </div>
     </footer>
   );

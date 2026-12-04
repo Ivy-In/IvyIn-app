@@ -1,125 +1,63 @@
-/* The one-question lead form. Colors come from the site palette: porcelain, carbon and ultramarine.
-   Selectors are doubled (.x.x) so the site's global form and button rules cannot override them. */
-
+/* The one-question-at-a-time lead form, Byline style: white rounded card on the tinted Contact block,
+   pill answers, pill inputs, a carbon submit button. */
 .card.card {
-  position: relative;
-  width: 100%;
-  max-width: none;
-  margin: 28px 0 0;
-  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px) clamp(24px, 3vw, 36px);
-  border-radius: 28px;
-  color: var(--porcelain);
-  text-align: center;
+  position: relative; width: 100%; max-width: 760px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 40px) 22px;
+  background: #fff; border-radius: 28px; color: #17191D; text-align: center;
+  box-shadow: 0 24px 48px rgba(23, 25, 29, .12);
 }
-@media (max-width: 420px) { .card.card { padding: 24px 18px 20px; border-radius: 24px; } }
+.top { display: grid; justify-items: center; gap: 10px; }
+.label { margin: 0; font: 600 13px "Inter", system-ui, sans-serif; color: #646A74; letter-spacing: 0; text-transform: none; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 28px; height: 6px; border-radius: 999px; background: #DDE1E5; transition: background-color .25s ease; }
+.dot.on { background: #244CFF; }
 
-.top { display: grid; gap: 14px; justify-items: center; }
-.label.label {
-  margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
-  color: rgba(232, 235, 237, 0.62);
-}
-.dots { display: flex; gap: 8px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(232, 235, 237, 0.22); transition: background-color .25s; }
-.dot.on { background: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.28); }
-
-/* Fixed height so the card does not jump between a row of pills and the phone box. */
-.stage { min-height: 372px; display: grid; align-items: start; margin-top: 22px; overflow: hidden; padding: 4px; margin-inline: -4px; }
-.step { display: grid; justify-items: center; gap: 22px; }
-.step > form { display: grid; justify-items: center; gap: 22px; width: 100%; }
-
-.q.q {
-  margin: 0; font: 700 clamp(1.45rem, 4.6vw, 1.75rem)/1.2 var(--font-sans); letter-spacing: -.015em;
-  color: var(--porcelain); outline: none; text-wrap: balance; text-transform: none;
-}
-.q.q::before { display: none; }
-
-/* Answers wrap in centered rows, two across on a phone. */
-.options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+.stage { display: grid; align-items: start; margin-top: 20px; overflow: hidden; padding: 4px; margin-inline: -4px; }
+.step { display: grid; justify-items: center; gap: 20px; }
+.step > form { display: grid; justify-items: center; gap: 12px; width: 100%; }
+.q.q { font: 800 clamp(24px, 3vw, 32px)/1.1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.03em; margin: 0 0 4px; color: #17191D; text-transform: none; outline: none; }
+.options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .pill.pill {
-  min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer;
-  font: 500 16px/1 var(--font-sans); color: var(--porcelain);
-  background: rgba(232, 235, 237, 0.06); border: 1px solid rgba(232, 235, 237, 0.34);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: border-color .18s, background-color .18s, color .18s, transform .18s;
-  -webkit-tap-highlight-color: transparent;
+  min-height: 48px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+  font: 600 16px "Inter", system-ui, sans-serif; color: #17191D; background: #fff; border: 1.5px solid #17191D;
+  transition: background-color .15s ease, color .15s ease, transform .15s ease;
 }
-@media (hover: hover) { .pill.pill:hover { border-color: var(--porcelain); background: rgba(232, 235, 237, 0.14); } }
-.pill.pill:active { transform: scale(.96); }
-.pill.pill[aria-pressed="true"] { background: var(--porcelain); color: var(--carbon); border-color: var(--porcelain); }
-.pill.pill:focus-visible, .go.go:focus-visible, .back.back:focus-visible, .input.input:focus-visible {
-  outline: 2px solid var(--ultra); outline-offset: 3px;
-}
+.pill.pill:hover { background: #17191D; color: #fff; transform: translateY(-1px); }
+.pill.pill[aria-pressed="true"] { background: #244CFF; border-color: #244CFF; color: #fff; }
 
-.input.input {
-  width: 100%; max-width: 340px; min-height: 52px; padding: 0 16px; border-radius: 14px;
-  font: 500 18px/1 var(--font-sans); text-align: center; color: var(--porcelain);
-  background: rgba(23, 25, 29, 0.5); border: 1px solid rgba(232, 235, 237, 0.4);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+.input.input, .note.note {
+  width: 100%; max-width: 420px; min-height: 52px; padding: 0 20px; border-radius: 999px !important;
+  font: 16px "Inter", system-ui, sans-serif !important; text-align: left; color: #17191D !important;
+  background: #fff !important; border: 1.5px solid #17191D !important; box-shadow: none !important;
 }
-.input.input::placeholder { color: rgba(232, 235, 237, 0.45); }
-.input.input:focus { border-color: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.45), inset 0 2px 8px rgba(0, 0, 0, 0.35); background: rgba(23, 25, 29, 0.6); }
-.input.input[aria-invalid="true"] { border-color: var(--porcelain); }
-
-/* Optional note under the phone box. Same look as the phone box, a little shorter text. */
-.note.note {
-  width: 100%; max-width: 340px; min-height: 64px; padding: 12px 16px; border-radius: 14px; resize: none;
-  font: 500 16px/1.4 var(--font-sans); text-align: center; color: var(--porcelain);
-  background: rgba(23, 25, 29, 0.5); border: 1px solid rgba(232, 235, 237, 0.4);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-.note.note::placeholder { color: rgba(232, 235, 237, 0.45); }
-.note.note:focus { border-color: var(--ultra); box-shadow: 0 0 0 3px rgba(36, 76, 255, 0.45), inset 0 2px 8px rgba(0, 0, 0, 0.35); background: rgba(23, 25, 29, 0.6); }
-.note.note:focus-visible { outline: 2px solid var(--ultra); outline-offset: 3px; }
+.note.note { min-height: 76px; padding: 14px 20px !important; border-radius: 22px !important; resize: vertical; }
+.input.input::placeholder, .note.note::placeholder { color: #646A74; }
+.input.input:focus, .note.note:focus { outline: 3px solid #244CFF; outline-offset: 1px; }
+.input.input[aria-invalid="true"] { border-color: #B42318 !important; }
 
 .go.go {
-  min-height: 50px; padding: 0 30px; border-radius: 999px; cursor: pointer;
-  font: 700 17px/1 var(--font-sans); color: var(--porcelain); background: var(--ultra); border: 0;
-  box-shadow: 0 10px 26px -10px rgba(36, 76, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transition: transform .18s, filter .18s;
+  margin-top: 6px; min-height: 52px; padding: 0 30px; border-radius: 999px; cursor: pointer; border: 0;
+  font: 600 17px "Inter", system-ui, sans-serif; color: #fff; background: #17191D;
+  transition: background-color .15s ease, transform .15s ease;
 }
-@media (hover: hover) { .go.go:hover:not(:disabled) { filter: brightness(1.12); } }
-.go.go:active:not(:disabled) { transform: scale(.97); }
-.go.go:disabled { opacity: .6; cursor: progress; }
+.go.go:hover { background: #244CFF; transform: translateY(-1px); }
+.go.go:disabled { opacity: .6; cursor: wait; transform: none; }
+.back.back { background: none; border: 0; padding: 8px 12px; cursor: pointer; min-height: 40px; font: 500 15px "Inter", system-ui, sans-serif; color: #4A4F58; text-decoration: underline; text-underline-offset: 3px; }
+.back.back:hover { color: #244CFF; }
+.pill.pill:focus-visible, .go.go:focus-visible, .back.back:focus-visible { outline: 3px solid #244CFF; outline-offset: 3px; }
 
-.back.back {
-  background: none; border: 0; padding: 8px 12px; cursor: pointer; min-height: 40px;
-  font: 500 14px/1 var(--font-sans); color: rgba(232, 235, 237, 0.7); text-decoration: underline; text-underline-offset: 4px;
-}
-@media (hover: hover) { .back.back:hover:not(:disabled) { color: var(--porcelain); } }
-
-.done { display: grid; justify-items: center; gap: 22px; padding-top: 18px; }
-.badge {
-  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
-  background: var(--ultra); color: var(--porcelain);
-  box-shadow: 0 10px 28px -8px rgba(36, 76, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-.live.live { min-height: 22px; margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--porcelain); font-weight: 600; }
+.done { display: grid; justify-items: center; gap: 18px; padding: 10px 0 6px; }
+.badge { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #244CFF; color: #fff; }
+.live.live { min-height: 22px; margin: 10px 0 0; font: 600 14px/1.4 "Inter", system-ui, sans-serif; color: #B42318; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-/* Slide out to the left, then the next question slides in from the right (and the reverse for Back). */
 .step[data-phase="out"] { opacity: 0; transform: translateX(calc(var(--dir) * -28px)); transition: opacity .14s ease-in, transform .14s ease-in; }
 .step[data-phase="in"] { animation: lead-in .2s ease-out both; }
-@keyframes lead-in {
-  from { opacity: 0; transform: translateX(calc(var(--dir) * 28px)); }
-  to { opacity: 1; transform: none; }
-}
+@keyframes lead-in { from { opacity: 0; transform: translateX(calc(var(--dir) * 28px)); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .step[data-phase="out"] { transform: none; }
   .step[data-phase="in"] { animation-name: lead-fade; }
   @keyframes lead-fade { from { opacity: 0; } to { opacity: 1; } }
-  .pill.pill, .go.go { transition: none; }
+  .pill.pill:hover, .go.go:hover { transform: none; }
 }
-
-/* ---- Calm pass: flat, neutral, blue only where it means something. ---- */
-.dot.on { background: var(--porcelain); box-shadow: none; }
-
-/* ---- Square boxes, tighter spacing. ---- */
-.card.card { border-radius: 0; margin-top: 16px; padding: 28px clamp(20px, 4vw, 40px) 20px; }
-.input.input, .note.note { border-radius: 0; }
-.stage { min-height: 0; margin-top: 16px; }
-.step { gap: 16px; }
-.step > form { gap: 14px; }
-.dot.on { background: var(--orange, #C3772C); }

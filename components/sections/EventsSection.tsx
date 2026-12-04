@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { SectionHead } from "./SectionHead";
-import css from "./sections.module.css";
 import { createClient } from "@/lib/supabase/server";
 import { occurrences, type MeetingRow, type Occurrence } from "@/lib/meetings";
 import {
@@ -106,16 +104,18 @@ export async function EventsSection({ monthParam: monthQuery }: { monthParam?: s
 
   return (
     <>
-      <section id="events" className={`${css.band} ${css.deep}`}>
-        <div className={css.wrap}>
-          <SectionHead eyebrow="Events" title="Guest Speakers, Panels, and Info Sessions" lede="Upcoming events from IvyIn. Times are Eastern (ET)." />
+      <section id="events" className="b-wrap b-section b-events" aria-labelledby="events-h">
+        <div>
+          <p className="b-eyebrow">Events</p>
+          <h2 className="b-title" id="events-h">Guest speakers, panels and info sessions</h2>
+          <p className="b-lead">Upcoming events from IvyIn. Times are Eastern (ET).</p>
           <details open={!!monthQuery}>
             <summary className="mk-cal-sum">View the full calendar</summary>
           <div className="mk-card" style={{ padding: 20 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-              <a className="mk-btn mk-btn-ghost" href={`/?month=${monthParam(prev.year, prev.month)}#events`}>← Previous</a>
-              <h3 style={{ margin: 0, fontSize: "1.6rem" }}>{monthTitle(year, month)}</h3>
-              <a className="mk-btn mk-btn-ghost" href={`/?month=${monthParam(next.year, next.month)}#events`}>Next →</a>
+            <div className="b-cal-head">
+              <a className="b-btn b-btn-outline b-btn-sm" href={`/?month=${monthParam(prev.year, prev.month)}#events`}>← Previous</a>
+              <h3 style={{ margin: 0 }}>{monthTitle(year, month)}</h3>
+              <a className="b-btn b-btn-outline b-btn-sm" href={`/?month=${monthParam(next.year, next.month)}#events`}>Next →</a>
             </div>
 
             <div className="mk-cal" role="grid" aria-label={`${monthTitle(year, month)} calendar`}>

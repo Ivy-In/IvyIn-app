@@ -106,7 +106,7 @@ export function LeadForm() {
   };
 
   return (
-    <div className={css.card} data-lg="dark" style={{ "--dir": dir } as CSSProperties}>
+    <div className={css.card} style={{ "--dir": dir } as CSSProperties}>
       <div className={css.top}>
         <p className={css.label} aria-hidden={done}>{done ? " " : `Step ${index + 1} of ${total}`}</p>
         <div className={css.dots} role="img" aria-label={done ? "All steps complete" : `Step ${index + 1} of ${total}`}>

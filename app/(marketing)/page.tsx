@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { PageBody } from "@/components/marketing";
-import { LogoWall } from "@/components/home/LogoWall";
-import { StudentBand } from "@/components/home/StudentBand";
 import { StickyCta } from "@/components/home/StickyCta";
-import { MentorCarousel } from "@/components/home/MentorCarousel";
-import { Testimonials } from "@/components/sections/Extras";
-import { SprintDeal } from "@/components/sections/SprintDeal";
-import { CmsSection } from "@/components/sections/CmsSection";
 import { EventsSection } from "@/components/sections/EventsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { ContactSection } from "@/components/sections/ContactSection";
+import { About, Band, Contact, HomeHero, Logos, Services, Steps, Stories, StudentCard } from "@/components/bl/Home";
 import { getPage } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -41,39 +33,19 @@ export default async function Home({
           description: "America's Premier College Consulting Group. Private, one-on-one college application help from advisors who recently went through the process.",
         }}
       />
-      <div className="mk-banner">
-        <p>
-          Opportunities open now for consultants.{" "}
-          <Link href="/apply">Apply now</Link>
-        </p>
-      </div>
-
-      <div id="home">
-        <PageBody
-          heroOnly
-          content={await getPage("home")}
-          pills={{
-            lead: "All your",
-            items: ["essays", "applications", "testing", "activities", "deadlines"],
-            tail: "in one private place.",
-          }}
-        />
-      </div>
-      <StudentBand />
-      <LogoWall />
-
-      <CmsSection id="how-it-works" slug="how-it-works" eyebrow="How it works" tone="flat" />
-      <CmsSection id="services" slug="services" eyebrow="Services" tone="glow" headline="All-in-One Packages" noEyebrow lead={<SprintDeal />} />
-      <CmsSection id="about" slug="about" eyebrow="About" tone="glow">
-        <div style={{ marginTop: 28 }}>
-          <MentorCarousel />
-        </div>
-      </CmsSection>
-      <Testimonials />
+      <HomeHero c={await getPage("home")} />
+      <Band />
+      <StudentCard />
+      <Logos />
+      <Steps />
+      <div style={{ height: 64 }} />
+      <Services />
+      <About />
+      <Stories />
       <EventsSection monthParam={sp.month} />
       <FaqSection />
       <StickyCta />
-      <ContactSection sent={sp.sent} error={sp.error} />
+      <Contact />
     </>
   );
 }

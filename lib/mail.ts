@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // Returns false, without throwing, when email isn't configured.
 //
 // Every message ends with the IvyIn signature (logo, tagline, website, social icons).
-// The tagline and the three social links are edited in the admin Content page:
+// The tagline, the Instagram and LinkedIn links and the phone number are edited in the admin Content page:
 // type "setting", slug "email-signature". Optional `signoff` (for example "IvyIn Hiring Team")
 // is printed directly above the logo.
 
@@ -12,14 +12,24 @@ const PRIMARY = "#244CFF";
 const SECONDARY = "#17191D";
 const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ivy-in.com").replace(/\/+$/, "");
 
-export type Signature = { tagline: string; website: string; instagram: string; linkedin: string; whatsapp: string };
+export type Signature = { tagline: string; website: string; instagram: string; linkedin: string; phone: string };
+
+// The phone number shown in the footer and the email signature. Admins can change it with a
+// "phone" field in the email-signature setting.
+export const PHONE = "+1 (213) 808-9754";
+
+// "tel:" link for a displayed number: digits only, with a leading +.
+export function telHref(phone: string): string {
+  const d = phone.replace(/\D/g, "");
+  return `tel:+${d.length === 10 ? `1${d}` : d}`;
+}
 
 const DEFAULTS: Signature = {
   tagline: "America's Premier College Consulting Group",
   website: BASE,
-  instagram: "https://www.instagram.com/",
+  instagram: "https://www.instagram.com/_ivyin/",
   linkedin: "https://www.linkedin.com/company/ivyin-college-consulting/",
-  whatsapp: "https://wa.me/",
+  phone: PHONE,
 };
 
 function esc(s: string): string {
@@ -29,6 +39,17 @@ function esc(s: string): string {
 // Only https links go into the signature, so edited content cannot inject anything else.
 function safeUrl(v: unknown, fallback: string): string {
   return typeof v === "string" && /^https:\/\/[^\s"<>]+$/i.test(v.trim()) ? v.trim() : fallback;
+}
+
+// The bare instagram.com address was the old placeholder; treat it as unset.
+function instagramUrl(v: unknown): string {
+  const u = safeUrl(v, DEFAULTS.instagram);
+  return /^https:\/\/(www\.)?instagram\.com\/?$/i.test(u) ? DEFAULTS.instagram : u;
+}
+
+// A phone number is digits, spaces and + ( ) - . only.
+function safePhone(v: unknown): string {
+  return typeof v === "string" && /^[+\d][\d\s().-]{6,24}$/.test(v.trim()) ? v.trim() : DEFAULTS.phone;
 }
 
 export async function loadSignature(): Promise<Signature> {
@@ -43,9 +64,9 @@ export async function loadSignature(): Promise<Signature> {
     return {
       tagline: typeof d.tagline === "string" && d.tagline.trim() ? d.tagline.trim().slice(0, 120) : DEFAULTS.tagline,
       website: safeUrl(d.website, DEFAULTS.website),
-      instagram: safeUrl(d.instagram, DEFAULTS.instagram),
+      instagram: instagramUrl(d.instagram),
       linkedin: safeUrl(d.linkedin, DEFAULTS.linkedin),
-      whatsapp: safeUrl(d.whatsapp, DEFAULTS.whatsapp),
+      phone: safePhone(d.phone),
     };
   } catch {
     return DEFAULTS;
@@ -70,10 +91,11 @@ ${signoff ? `<p style="margin:8px 0 18px;${font};font-size:15px;font-weight:bold
 <img src="${BASE}/brand/logo-header.jpg" width="190" alt="IvyIn" style="display:block;border:0;height:auto">
 <p style="margin:10px 0 0;${font};font-size:12px;line-height:1.4;color:${SECONDARY}">${esc(sig.tagline)}</p>
 <p style="margin:34px 0 18px;${font};font-size:14px"><a href="${esc(sig.website)}" style="color:${PRIMARY};text-decoration:underline">www.Ivy-In.com</a></p>
-<div>${icon(sig.instagram, "instagram", "Instagram")}${icon(sig.linkedin, "linkedin", "LinkedIn")}${icon(sig.whatsapp, "whatsapp", "WhatsApp")}</div>
+<div>${icon(sig.instagram, "instagram", "Instagram")}${icon(sig.linkedin, "linkedin", "LinkedIn")}${icon(telHref(sig.phone), "phone", `Call ${sig.phone}`)}</div>
+<p style="margin:10px 0 0;${font};font-size:13px;color:${SECONDARY}"><a href="${telHref(sig.phone)}" style="color:${SECONDARY};text-decoration:none">${esc(sig.phone)}</a></p>
 </div></body></html>`;
 
-  const plain = `${text.trim()}\n\n${signoff ? `${signoff}\n` : ""}IvyIn\n${sig.tagline}\n\n\nwww.Ivy-In.com\nInstagram: ${sig.instagram}\nLinkedIn: ${sig.linkedin}\nWhatsApp: ${sig.whatsapp}\n`;
+  const plain = `${text.trim()}\n\n${signoff ? `${signoff}\n` : ""}IvyIn\n${sig.tagline}\n\n\nwww.Ivy-In.com\nInstagram: ${sig.instagram}\nLinkedIn: ${sig.linkedin}\nPhone: ${sig.phone}\n`;
   return { html, plain };
 }
 

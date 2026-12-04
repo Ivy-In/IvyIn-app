@@ -35,12 +35,13 @@ export function StickyCta() {
   const visible = ready && !covered;
   return (
     <a
-      className="mk-btn mk-btn-primary fx-sticky"
+      className="b-btn b-btn-ink b-sticky"
       href="#sprint"
       data-show={visible ? "true" : "false"}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
     >
+      <i aria-hidden="true" />
       What’s the December Sprint?
     </a>
   );
