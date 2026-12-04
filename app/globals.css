@@ -33,8 +33,8 @@
   --danger: var(--porcelain);
   --flag: rgba(36, 76, 255, 0.16);
 
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Space Grotesk", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
@@ -204,8 +204,8 @@ td, th { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--lin
    Public marketing site (scoped under .mk)
    ===================================================================== */
 .mk {
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Space Grotesk", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   font-family: var(--font-sans); color: var(--ink); background: transparent; line-height: 1.6;
 }
 .mk * { box-sizing: border-box; }
@@ -416,7 +416,7 @@ body:has(.mk)::before { display: none; }
   --paper: var(--porcelain);
   --deep: var(--carbon);
   --step: var(--surface);
-  --display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
   --ink: var(--paper);
   --muted: rgba(232, 235, 237, 0.78);
   --heading: var(--paper);
@@ -539,7 +539,7 @@ body:has(.mk)::before { display: none; }
    ===================================================================== */
 :root {
   --lime: var(--ultra); --paper: var(--porcelain); --deep: var(--carbon); --step: var(--surface);
-  --display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
   --ink: var(--paper); --heading: var(--paper); --muted: rgba(232, 235, 237, 0.78);
   --accent: var(--porcelain); --line: rgba(232, 235, 237, 0.16);
   --glass-bg: var(--step); --glass-border: transparent; --glass-shadow: none;
@@ -733,7 +733,7 @@ th, td, .mk-cal-day { font-variant-numeric: tabular-nums; }
 .confirm-row .btn.ghost:hover{background: var(--ultra);color: var(--porcelain)}
 
 /* Consultant application */
-.mk-banner{background: var(--ultra);color: var(--porcelain);text-align:center;padding:9px 16px;font:700 15px/1.4 var(--font-sans, "Space Grotesk", sans-serif)}
+.mk-banner{background: var(--ultra);color: var(--porcelain);text-align:center;padding:9px 16px;font:700 15px/1.4 var(--font-sans, "Inter", sans-serif)}
 .mk-banner p{margin:0}
 .mk-banner a{color:var(--carbon);text-decoration:underline;text-underline-offset:3px;font-weight:800;margin-inline-start:6px}
 .mk-banner a:hover{text-decoration-thickness:3px}
